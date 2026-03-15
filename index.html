@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dual Stacking – Stacks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --orange: #FF5533;
+            --orange-hover: #e04420;
+            --bg: #f0f0f3;
+            --sidebar-bg: #ffffff;
+            --card-bg: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --text-light: #999;
+            --border: #e2e2e6;
+            --badge-bg: #ebebf0;
+            --badge-text: #555;
+            --header-bg: #ffffff;
+            --sidebar-active: #f5f5f8;
+            --footer-bg: #f0f0f3;
+            --dark-btn: #2d2d35;
+            --dark-btn-hover: #3d3d48;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+        }
+
+        body {
+            font-family: 'Instrument Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ─── HEADER ─── */
+        header {
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .logo-subtitle {
+            font-weight: 400;
+            color: var(--text-secondary);
+        }
+
+        .beta-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .btn-connect-header {
+            background: var(--dark-btn);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-connect-header:hover {
+            background: var(--dark-btn-hover);
+        }
+
+        /* ─── BODY LAYOUT ─── */
+        .layout {
+            display: flex;
+            flex: 1;
+        }
+
+        /* ─── SIDEBAR ─── */
+        aside {
+            width: 220px;
+            min-width: 220px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 0 20px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-links li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .nav-links li a:hover {
+            background: var(--sidebar-active);
+            color: var(--text-primary);
+        }
+
+        .nav-links li.active a {
+            background: var(--sidebar-active);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .nav-links li a svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .ext-arrow {
+            margin-left: auto;
+            opacity: 0.4;
+            font-size: 12px;
+        }
+
+        .sidebar-market {
+            padding: 12px 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .market-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .market-item svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .market-price {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ─── MAIN ─── */
+        main {
+            flex: 1;
+            padding: 28px 32px;
+            overflow-y: auto;
+        }
+
+        /* ─── STAT CARDS GRID ─── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .card-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #bbb;
+            border: 2px solid #ddd;
+        }
+
+        .card-value {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-value .coin-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #e8e8ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-sub {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* APY card extras */
+        .apy-max {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-left: 4px;
+        }
+
+        .apy-bar-wrap {
+            margin-top: 16px;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .apy-bar-fill {
+            height: 100%;
+            width: 2%;
+            background: var(--text-light);
+            border-radius: 3px;
+        }
+
+        .info-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--text-light);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* ─── STEPS + CALCULATOR ROW ─── */
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 36px;
+            align-items: start;
+        }
+
+        .steps-section {}
+
+        .steps-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.15s;
+        }
+
+        .step-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e8e8ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .step-icon.active {
+            background: #fff3f0;
+        }
+
+        .step-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            flex-wrap: wrap;
+        }
+
+        .step-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .step-badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .step-badge.next {
+            background: #ddeeff;
+            color: #1a6abf;
+        }
+
+        .step-badge.done {
+            background: #ddfce9;
+            color: #1a7a40;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .step-action {
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        .btn-orange {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-orange:hover {
+            background: var(--orange-hover);
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--dark-btn);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-dark:hover {
+            background: var(--dark-btn-hover);
+        }
+
+        .btn-disabled {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--badge-bg);
+            color: var(--text-light);
+            border: none;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: not-allowed;
+            white-space: nowrap;
+        }
+
+        /* ─── CALCULATOR ─── */
+        .calc-section {}
+
+        .calc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .calc-inputs-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .calc-field-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .unit-toggle {
+            display: inline-flex;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-left: 8px;
+        }
+
+        .unit-toggle button {
+            background: none;
+            border: none;
+            padding: 3px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .unit-toggle button.active {
+            background: var(--dark-btn);
+            color: #fff;
+            border-radius: 6px;
+        }
+
+        .calc-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 2px;
+        }
+
+        .calc-input input {
+            flex: 1;
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .calc-slider-wrap {
+            margin-bottom: 18px;
+        }
+
+        .calc-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 5px;
+            border-radius: 3px;
+            background: linear-gradient(to right, var(--dark-btn) 0%, var(--dark-btn) 0%, var(--border) 0%, var(--border) 100%);
+            outline: none;
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+
+        .calc-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--dark-btn);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .calc-result {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .calc-result-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .calc-result-apy {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .calc-result-right {
+            text-align: right;
+        }
+
+        .calc-result-sbtc {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .calc-result-usd {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: right;
+        }
+
+        /* ─── DEFI APPS ─── */
+        .defi-section {
+            margin-bottom: 32px;
+        }
+
+        .defi-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--text-primary);
+        }
+
+        .defi-apps-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .defi-app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 18px 16px;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.15s, transform 0.15s;
+            cursor: pointer;
+        }
+
+        .defi-app-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .defi-app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .defi-app-logo {
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .defi-boost-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 20px;
+            background: #fff3e0;
+            color: #b35000;
+        }
+
+        .defi-app-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .defi-learn-more {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .defi-learn-more:hover {
+            color: var(--orange);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--footer-bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-socials a {
+            color: var(--text-secondary);
+            transition: color 0.15s;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-socials a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-socials svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer-terms {
+            font-size: 12px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .footer-terms:hover {
+            color: var(--text-secondary);
+        }
+
+        /* sBTC coin */
+        .sbtc-icon {
+            position: relative;
+            font-size: 15px;
+            font-weight: 700;
+            color: #f7931a;
+        }
+
+        .sbtc-icon span.s {
+            font-size: 10px;
+            position: absolute;
+            bottom: -1px;
+            right: -4px;
+            color: #fff;
+            background: #555;
+            border-radius: 50%;
+            width: 13px;
+            height: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* STX icon */
+        .stx-icon {
+            font-size: 14px;
+            font-weight: 700;
+            color: #5546ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">
+            <!-- Stacks X icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 5h6.5l1.5 2.5L13.5 5H20l-5.5 7L20 19h-6.5L12 16.5 10.5 19H4l5.5-7L4 5Z" fill="#5546ff" />
+            </svg>
+            Stacks <span class="logo-subtitle">&nbsp;Dual Stacking</span>
+            <span class="beta-badge">BETA</span>
+        </a>
+        <button class="btn-connect-header">Connect Wallet</button>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside>
+            <nav>
+                <ul class="nav-links">
+                    <li class="active">
+                        <a href="#">
+                            <!-- layers icon -->
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                                <polyline points="2 17 12 22 22 17" />
+                                <polyline points="2 12 12 17 22 12" />
+                            </svg>
+                            My Dual Stacking
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="16" />
+                                <line x1="8" y1="12" x2="16" y2="12" />
+                            </svg>
+                            Mint sBTC
+                            <span class="ext-arrow">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" />
+                                <path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2Z" />
+                            </svg>
+                            Bridge USDC
+                            <span class="ext-arrow">↗</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="8" rx="2" />
+                                <path d="M3 14h18" />
+                                <circle cx="8" cy="18" r="2" />
+                                <circle cx="16" cy="18" r="2" />
+                            </svg>
+                            Stacking
+                            <span class="ext-arrow">↗</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Market prices -->
+            <div class="sidebar-market">
+                <div class="market-item">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 5h6.5l1.5 2.5L13.5 5H20l-5.5 7L20 19h-6.5L12 16.5 10.5 19H4l5.5-7L4 5Z"
+                            fill="#5546ff" />
+                    </svg>
+                    <span class="market-price">$0.26</span>
+                </div>
+                <div class="market-item">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" fill="#f7931a" />
+                        <text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-weight="bold"
+                            font-family="Arial">₿</text>
+                    </svg>
+                    <span class="market-price">$71,793.21</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main>
+
+            <!-- Stat Cards -->
+            <div class="cards-grid">
+
+                <!-- sBTC in wallet -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-label">sBTC in wallet</span>
+                        <span class="status-badge">
+                            <span class="status-dot"></span>
+                            Not enrolled
+                        </span>
+                    </div>
+                    <div class="card-value">
+                        <div class="coin-icon" style="background:#fff3e0;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" fill="#f7931a" />
+                                <text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-weight="bold"
+                                    font-family="Arial">₿</text>
+                            </svg>
+                        </div>
+                        0.00000 sBTC
+                    </div>
+                </div>
+
+                <!-- sBTC in DeFi -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-label">sBTC in DeFi</span>
+                        <div class="info-icon">i</div>
+                    </div>
+                    <div class="card-value">
+                        <div class="coin-icon" style="background:#fff3e0;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" fill="#f7931a" />
+                                <text x="12" y="16" text-anchor="middle" font-size="10" fill="white" font-weight="bold"
+                                    font-family="Arial">₿</text>
+                            </svg>
+                        </div>
+                        0.00000 sBTC
+                    </div>
+                </div>
+
+                <!-- STX Stacked -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-label">STX Stacked</span>
+                        <div class="info-icon">i</div>
+                    </div>
+                    <div class="card-value">
+                        <div class="coin-icon" style="background:#eeecff;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 6h5.5l1.5 2.5L13.5 6H19l-4.5 6L19 18h-5.5L12 15.5 10.5 18H5l4.5-6L5 6Z"
+                                    fill="#5546ff" />
+                            </svg>
+                        </div>
+                        0 STX
+                    </div>
+                    <div class="card-sub">/ 0 STX total balance</div>
+                </div>
+
+                <!-- Estimated APY -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-label">Estimated APY</span>
+                        <span class="status-badge">
+                            <span class="status-dot"></span>
+                            Not boosting
+                        </span>
+                    </div>
+                    <div class="card-value" style="font-size:30px;">
+                        0.00%
+                        <span class="apy-max">/ 3.82%</span>
+                    </div>
+                    <div class="apy-bar-wrap">
+                        <div class="apy-bar-fill"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Steps + Calculator Row -->
+            <div class="bottom-row">
+
+                <!-- Steps Section -->
+                <div class="steps-section">
+                    <div class="steps-title">
+                        <span style="font-size:22px;">🪶</span>
+                        Earn BTC in 4 steps
+                    </div>
+
+                    <div class="steps-list">
+
+                        <!-- Step 1: Get sBTC -->
+                        <div class="step-card">
+                            <div class="step-icon active">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" fill="#f7931a" />
+                                    <text x="12" y="16" text-anchor="middle" font-size="10" fill="white"
+                                        font-weight="bold" font-family="Arial">₿</text>
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-head">
+                                    <span class="step-name">Get sBTC</span>
+                                    <span class="step-badge next">NEXT STEP</span>
+                                </div>
+                                <p class="step-desc">Mint sBTC from the official bridge. You'll need 10,000 sats minimum
+                                    to enroll for rewards.</p>
+                            </div>
+                            <div class="step-action">
+                                <button class="btn-orange">Open bridge ↗</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Enroll for rewards -->
+                        <div class="step-card">
+                            <div class="step-icon" style="background:#f0f0f5;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="9" stroke-dasharray="4 3" />
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-head">
+                                    <span class="step-name">Enroll for rewards</span>
+                                </div>
+                                <p class="step-desc">Register your sBTC to start earning base BTC-denominated rewards up
+                                    to 0.5% APY. Your sBTC stays in your custody.</p>
+                            </div>
+                            <div class="step-action">
+                                <button class="btn-dark">Connect Wallet</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Boost with Stacking -->
+                        <div class="step-card">
+                            <div class="step-icon" style="background:#f0f0f5;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa"
+                                    stroke-width="2" stroke-linecap="round">
+                                    <polyline points="5 12 12 5 19 12" />
+                                    <line x1="12" y1="19" x2="12" y2="5" />
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-head">
+                                    <span class="step-name">Boost with Stacking</span>
+                                </div>
+                                <p class="step-desc">Lock your STX with solo, pooling, or liquid Stacking to earn BTC
+                                    Stacking rewards and boost your sBTC Stacking rewards.</p>
+                            </div>
+                            <div class="step-action">
+                                <button class="btn-dark">Start Stacking ↗</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Boost with DeFi -->
+                        <div class="step-card">
+                            <div class="step-icon" style="background:#f0f0f5;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#aaa"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="4" />
+                                    <path d="M3 9h18M9 21V9" />
+                                </svg>
+                            </div>
+                            <div class="step-content">
+                                <div class="step-head">
+                                    <span class="step-name">Boost with DeFi</span>
+                                </div>
+                                <p class="step-desc">Deploy your sBTC to Stacks DeFi protocols to reach the maximum APY
+                                    boost.</p>
+                            </div>
+                            <div class="step-action">
+                                <button class="btn-dark">Explore apps ↗</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Dual Stacking Calculator -->
+                <div class="calc-section">
+                    <div class="steps-title">
+                        <span style="font-size:22px;">🔥</span>
+                        Dual Stacking calculator
+                    </div>
+
+                    <div class="calc-card">
+
+                        <div class="calc-inputs-row">
+                            <!-- sBTC input -->
+                            <div>
+                                <div class="calc-field-label">
+                                    sBTC in Wallet
+                                    <span class="unit-toggle">
+                                        <button class="active" onclick="setUnit(this,'sbtc')">sBTC</button>
+                                        <button onclick="setUnit(this,'usd')">USD</button>
+                                    </span>
+                                </div>
+                                <div class="calc-input">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" fill="#f7931a" />
+                                        <text x="12" y="16" text-anchor="middle" font-size="9" fill="white"
+                                            font-weight="bold" font-family="Arial">₿</text>
+                                    </svg>
+                                    <input type="number" id="sbtcInput" placeholder="0.00000000" min="0" step="0.00001"
+                                        oninput="calcAPY()" />
+                                </div>
+                            </div>
+                            <!-- STX input -->
+                            <div>
+                                <div class="calc-field-label">
+                                    STX Stacked
+                                    <span class="unit-toggle">
+                                        <button class="active" onclick="setUnit(this,'stx')">STX</button>
+                                        <button onclick="setUnit(this,'usd2')">USD</button>
+                                    </span>
+                                </div>
+                                <div class="calc-input">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M5 6h5.5l1.5 2.5L13.5 6H19l-4.5 6L19 18h-5.5L12 15.5 10.5 18H5l4.5-6L5 6Z"
+                                            fill="#5546ff" />
+                                    </svg>
+                                    <input type="number" id="stxInput" placeholder="0" min="0" step="100"
+                                        oninput="syncSlider()" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slider -->
+                        <div class="calc-slider-wrap">
+                            <input type="range" class="calc-slider" id="stxSlider" min="0" max="100000" value="0"
+                                step="1000" oninput="syncInput()" />
+                            <div class="slider-ticks">
+                                <span>0</span><span>20K</span><span>40K</span><span>60K</span><span>80K</span><span>100K</span>
+                            </div>
+                        </div>
+
+                        <!-- Result -->
+                        <div class="calc-result">
+                            <div>
+                                <div class="calc-result-label">Estimated annual rewards</div>
+                                <div class="calc-result-apy" id="calcAPY">0.45% APY</div>
+                            </div>
+                            <div class="calc-result-right">
+                                <div class="calc-result-sbtc">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" fill="#f7931a" />
+                                        <text x="12" y="16" text-anchor="middle" font-size="9" fill="white"
+                                            font-weight="bold" font-family="Arial">₿</text>
+                                    </svg>
+                                    <span id="calcSBTC">0.000000 sBTC</span>
+                                </div>
+                                <div class="calc-result-usd" id="calcUSD">($0.00)</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div><!-- end .bottom-row -->
+
+            <!-- Stacks Ecosystem DeFi Apps -->
+            <div class="defi-section">
+                <div class="defi-title">
+                    <span style="font-size:20px;">⭐</span>
+                    Stacks Ecosystem DeFi Apps
+                </div>
+                <div class="defi-apps-row">
+
+                    <!-- Bitflow -->
+                    <div class="defi-app-card">
+                        <div class="defi-app-header">
+                            <div class="defi-app-logo">🔥 BITFLOW</div>
+                            <span class="defi-boost-badge">10x Boost</span>
+                        </div>
+                        <p class="defi-app-desc">Trade and earn with sBTC across high-traffic liquidity pools.</p>
+                        <a href="#" class="defi-learn-more">Learn more ↗</a>
+                    </div>
+
+                    <!-- Zest -->
+                    <div class="defi-app-card">
+                        <div class="defi-app-header">
+                            <div class="defi-app-logo" style="color:#e05c00;">〰 zest</div>
+                            <span class="defi-boost-badge">10x Boost</span>
+                        </div>
+                        <p class="defi-app-desc">Deploy sBTC on Zest's lending protocol to earn BTC yield.</p>
+                        <a href="#" class="defi-learn-more">Learn more ↗</a>
+                    </div>
+
+                    <!-- Granite -->
+                    <div class="defi-app-card">
+                        <div class="defi-app-header">
+                            <div class="defi-app-logo">🪨 Granite</div>
+                            <span class="defi-boost-badge">10x Boost</span>
+                        </div>
+                        <p class="defi-app-desc">Deploy sBTC on Granite's lending protocol to earn BTC yield.</p>
+                        <a href="#" class="defi-learn-more">Learn more ↗</a>
+                    </div>
+
+                    <!-- Velar -->
+                    <div class="defi-app-card">
+                        <div class="defi-app-header">
+                            <div class="defi-app-logo" style="color:#c0392b;">🔺 VELAR</div>
+                            <span class="defi-boost-badge">10x Boost</span>
+                        </div>
+                        <p class="defi-app-desc">Deploy sBTC on Velar for Bitcoin perpetuals trading.</p>
+                        <a href="#" class="defi-learn-more">Learn more ↗</a>
+                    </div>
+
+                </div>
+            </div>
+
+            <script>
+                const BTC_PRICE = 71793.21;
+                const BASE_APY = 0.0045; // 0.45%
+                const MAX_APY = 0.0382; // 3.82%
+
+                function setUnit(btn, unit) {
+                    const parent = btn.closest('.unit-toggle');
+                    parent.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                }
+
+                function syncSlider() {
+                    const stxVal = parseFloat(document.getElementById('stxInput').value) || 0;
+                    const slider = document.getElementById('stxSlider');
+                    slider.value = Math.min(stxVal, 100000);
+                    updateSliderBackground(slider);
+                    calcAPY();
+                }
+
+                function syncInput() {
+                    const slider = document.getElementById('stxSlider');
+                    document.getElementById('stxInput').value = slider.value;
+                    updateSliderBackground(slider);
+                    calcAPY();
+                }
+
+                function updateSliderBackground(slider) {
+                    const pct = (slider.value / slider.max) * 100;
+                    slider.style.background = `linear-gradient(to right, #2d2d35 0%, #2d2d35 ${pct}%, #e2e2e6 ${pct}%, #e2e2e6 100%)`;
+                }
+
+                function calcAPY() {
+                    const sbtc = parseFloat(document.getElementById('sbtcInput').value) || 0;
+                    const stx = parseFloat(document.getElementById('stxInput').value) || 0;
+
+                    // Simple APY model: base 0.45%, boosted up to 3.82% with STX
+                    const boostFactor = Math.min(stx / 100000, 1);
+                    const apy = BASE_APY + boostFactor * (MAX_APY - BASE_APY);
+                    const apyPct = (apy * 100).toFixed(2);
+
+                    const annualSBTC = sbtc * apy;
+                    const annualUSD = annualSBTC * BTC_PRICE;
+
+                    document.getElementById('calcAPY').textContent = apyPct + '% APY';
+                    document.getElementById('calcSBTC').textContent = annualSBTC.toFixed(6) + ' sBTC';
+                    document.getElementById('calcUSD').textContent = '($' + annualUSD.toFixed(2) + ')';
+                }
+
+                // Init slider
+                updateSliderBackground(document.getElementById('stxSlider'));
+            </script>
+
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">sBTC Bridge ↗</a>
+            <a href="#">Stacking ↗</a>
+            <a href="#">Docs ↗</a>
+            <a href="#">Stacks.co ↗</a>
+            <a href="#">FAQ ↗</a>
+        </div>
+        <div class="footer-socials">
+            <!-- Discord -->
+            <a href="#" title="Discord">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.117 13.117 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03Z" />
+                </svg>
+            </a>
+            <!-- Telegram -->
+            <a href="#" title="Telegram">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                </svg>
+            </a>
+            <!-- X / Twitter -->
+            <a href="#" title="X (Twitter)">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" title="YouTube">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+            </a>
+            <a href="#" class="footer-terms">Terms and Conditions</a>
+        </div>
+    </footer>
+
+</body>
+
+</html>
